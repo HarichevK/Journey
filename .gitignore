@@ -1,0 +1,10 @@
+*.vsconfig
+*.sln
+*.slnx
+Binaries/
+Saved/
+DerivedDataCache/
+.vs/
+.idea/
+Intermediate/
+*.uproject
