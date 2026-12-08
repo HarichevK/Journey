@@ -107,6 +107,7 @@ void AJ_Character::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 
 	EIC->BindAction(InputActionsDataAsset->Move, ETriggerEvent::Triggered, this, &AJ_Character::OnMoveAction);
 	EIC->BindAction(InputActionsDataAsset->View, ETriggerEvent::Triggered, this, &AJ_Character::OnViewAction);
+	EIC->BindAction(InputActionsDataAsset->Traversal, ETriggerEvent::Triggered, this, &AJ_Character::OnTraversalAction);
 }
 
 void AJ_Character::AddDefaultMappingContext()
@@ -144,4 +145,12 @@ void AJ_Character::OnViewAction(const FInputActionValue& Input)
 	AddControllerYawInput(InputVector.X);
 	AddControllerPitchInput(-InputVector.Y);
 	
+}
+
+void AJ_Character::OnTraversalAction()
+{
+	auto CharMov = GetCharacterMovement<UJ_CharacterMovement>();
+	if (!CharMov) return;
+	
+	CharMov->UseTraversal();
 }

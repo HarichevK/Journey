@@ -9,10 +9,8 @@
 
 float UJ_CharacterMovement::GetMaxSpeed() const
 {
-	auto Owner = GetOwner();
-	if (!Owner) return 0.0f;
 
-	auto AbilityComp = Owner->GetComponentByClass<UAbilitySystemComponent>();
+	auto AbilityComp = GetOwnerAbilitySystemComponent();
 	if (!AbilityComp) return 0.0f;
 
 	if (AbilityComp->HasMatchingGameplayTag(J_Tags::State_Movement_Blocked))
@@ -26,4 +24,20 @@ float UJ_CharacterMovement::GetMaxSpeed() const
 	if (!AttrSetBase) return 0.0f;
 	
 	return AttrSetBase->GetMaxSpeed();
+}
+
+void UJ_CharacterMovement::UseTraversal()
+{
+	auto AbilityComp = GetOwnerAbilitySystemComponent();
+	if (!AbilityComp) return;
+	
+	AbilityComp->TryActivateAbilitiesByTag(J_Tags::Ability_Movement_Jump.GetTag().GetSingleTagContainer());
+}
+
+UAbilitySystemComponent* UJ_CharacterMovement::GetOwnerAbilitySystemComponent() const
+{
+	auto Owner = GetOwner();
+	if (!Owner) return nullptr;
+
+	return Owner->GetComponentByClass<UAbilitySystemComponent>();
 }

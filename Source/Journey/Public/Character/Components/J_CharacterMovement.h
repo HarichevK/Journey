@@ -7,10 +7,18 @@
 #include "J_CharacterMovement.generated.h"
 
 
+class UAbilitySystemComponent;
+
 UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
 class JOURNEY_API UJ_CharacterMovement : public UCharacterMovementComponent
 {
 	GENERATED_BODY()
+
+public:
 	
 	virtual float GetMaxSpeed() const override;
+	
+	void UseTraversal();
+	
+	UAbilitySystemComponent* GetOwnerAbilitySystemComponent() const;
 };

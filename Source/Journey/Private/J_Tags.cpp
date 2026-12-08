@@ -8,4 +8,6 @@ namespace J_Tags
 	UE_DEFINE_GAMEPLAY_TAG(State_Movement_Blocked,  "State.Movement.Blocked")
 
 	UE_DEFINE_GAMEPLAY_TAG(Attribute_MaxSpeed, "Attribute.MaxSpeed");
+	
+	UE_DEFINE_GAMEPLAY_TAG(Ability_Movement_Jump, "Ability.Movement.Jump");
 }

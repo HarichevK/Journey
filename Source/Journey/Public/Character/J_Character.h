@@ -86,4 +86,5 @@ protected:
 	
 	void OnMoveAction(const FInputActionValue& Input);
 	void OnViewAction(const FInputActionValue& Input);
+	void OnTraversalAction();
 };
