@@ -49,7 +49,7 @@ protected:
 	
 	UPROPERTY(EditDefaultsOnly, Category = "Camera", meta = (GetOptions = "GetSocketNames"))
 	FName CameraSocketName = "head";
-	
+
 private:
 	
 	void UpdateCameraLocation();
@@ -87,4 +87,7 @@ protected:
 	void OnMoveAction(const FInputActionValue& Input);
 	void OnViewAction(const FInputActionValue& Input);
 	void OnTraversalAction();
+	
+	void OnSprintActionStarted();
+	void OnSprintActionEnded();
 };

@@ -13,4 +13,7 @@ namespace J_Tags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Attribute_MaxSpeed)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Movement_Jump)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Movement_Sprint)
+	
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_Movement_EndSprint)
 }

@@ -108,6 +108,8 @@ void AJ_Character::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	EIC->BindAction(InputActionsDataAsset->Move, ETriggerEvent::Triggered, this, &AJ_Character::OnMoveAction);
 	EIC->BindAction(InputActionsDataAsset->View, ETriggerEvent::Triggered, this, &AJ_Character::OnViewAction);
 	EIC->BindAction(InputActionsDataAsset->Traversal, ETriggerEvent::Triggered, this, &AJ_Character::OnTraversalAction);
+	EIC->BindAction(InputActionsDataAsset->Sprint, ETriggerEvent::Started, this, &AJ_Character::OnSprintActionStarted);
+	EIC->BindAction(InputActionsDataAsset->Sprint, ETriggerEvent::Completed, this, &AJ_Character::OnSprintActionEnded);
 }
 
 void AJ_Character::AddDefaultMappingContext()
@@ -153,4 +155,20 @@ void AJ_Character::OnTraversalAction()
 	if (!CharMov) return;
 	
 	CharMov->UseTraversal();
+}
+
+void AJ_Character::OnSprintActionStarted()
+{
+	if (!AbilitySystemComponent) return;
+	
+	AbilitySystemComponent->TryActivateAbilitiesByTag(J_Tags::Ability_Movement_Sprint.GetTag().GetSingleTagContainer());
+}
+
+void AJ_Character::OnSprintActionEnded()
+{
+	if (!AbilitySystemComponent) return;
+	
+	FGameplayEventData Payload;
+	Payload.EventTag = J_Tags::Event_Movement_EndSprint.GetTag();
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, Payload.EventTag, Payload);
 }
