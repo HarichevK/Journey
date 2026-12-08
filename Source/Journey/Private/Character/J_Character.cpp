@@ -8,7 +8,9 @@
 #include "EnhancedInputSubsystems.h"
 #include "J_Tags.h"
 #include "AttributeSets/J_CharacterSet.h"
+#include "Camera/CameraComponent.h"
 #include "Character/Components/J_CharacterMovement.h"
+#include "GameFramework/SpringArmComponent.h"
 #include "Input/J_CharacterInputActionsDataAsset.h"
 
 
@@ -18,6 +20,29 @@ AJ_Character::AJ_Character(const FObjectInitializer& ObjectInitializer)
 	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>("AbilitySystemComponent");
 	
 	AttributeSetBase = CreateDefaultSubobject<UJ_CharacterSet>("CharacterSet");
+
+	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
+	SpringArm->bUsePawnControlRotation = true;
+	SpringArm->TargetArmLength = 0.f;
+	SpringArm->bEnableCameraRotationLag = true;
+	SpringArm->CameraRotationLagSpeed = 20.f;
+	SpringArm->bDoCollisionTest = false;
+	SpringArm->SetupAttachment(GetMesh());
+	
+	Camera = CreateDefaultSubobject<UCameraComponent>("Camera");
+	Camera->bUsePawnControlRotation = false;
+	Camera->SetupAttachment(SpringArm);
+	
+	CameraOffset = {0.f, 20.f, 0.f};
+}
+
+void AJ_Character::UpdateCameraLocation()
+{
+	if (!GetMesh() || !SpringArm) return;
+	
+	const FVector HeadLocation = GetMesh()->GetSocketLocation(CameraSocketName);
+	SpringArm->SetWorldLocation(HeadLocation);
+	SpringArm->AddLocalOffset(CameraOffset);
 }
 
 void AJ_Character::GiveStartupAbilities()
@@ -64,6 +89,11 @@ void AJ_Character::BeginPlay()
 void AJ_Character::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (IsLocallyControlled())
+	{
+		UpdateCameraLocation();
+	}
 }
 
 void AJ_Character::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

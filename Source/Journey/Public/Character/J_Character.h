@@ -9,6 +9,8 @@
 #include "GameplayEffectComponents/AbilitiesGameplayEffectComponent.h"
 #include "J_Character.generated.h"
 
+class UCameraComponent;
+class USpringArmComponent;
 class UJ_CharacterSet;
 class UJ_AbilityMove;
 class UJ_CharacterInputActionsDataAsset;
@@ -33,6 +35,24 @@ public:
 	
 public:
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override {return AbilitySystemComponent;};
+	
+protected:
+	
+	UPROPERTY(EditDefaultsOnly)
+	USpringArmComponent* SpringArm;
+	
+	UPROPERTY(EditDefaultsOnly)
+	UCameraComponent* Camera;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Camera")
+	FVector CameraOffset;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Camera", meta = (GetOptions = "GetSocketNames"))
+	FName CameraSocketName = "head";
+	
+private:
+	
+	void UpdateCameraLocation();
 	
 protected:
 	
