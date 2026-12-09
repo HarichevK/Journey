@@ -22,5 +22,5 @@ void UJ_Ability_Jump::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 		CommitAbility(Handle, ActorInfo, ActivationInfo);
 	}
 	
-	CancelAbility(Handle, ActorInfo, ActivationInfo, true);
+	EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
 }
