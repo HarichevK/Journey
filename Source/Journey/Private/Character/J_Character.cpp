@@ -19,7 +19,7 @@ AJ_Character::AJ_Character(const FObjectInitializer& ObjectInitializer)
 {
 	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>("AbilitySystemComponent");
 	
-	AttributeSetBase = CreateDefaultSubobject<UJ_CharacterSet>("CharacterSet");
+	CharacterAttributeSet = CreateDefaultSubobject<UJ_CharacterSet>("CharacterSet");
 
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
 	SpringArm->bUsePawnControlRotation = true;
@@ -79,6 +79,8 @@ void AJ_Character::BeginPlay()
 {
 	Super::BeginPlay();
 
+	check(InAirEffect);
+	
 	if (HasAuthority())
 	{
 		GiveStartupAbilities();
@@ -94,6 +96,7 @@ void AJ_Character::Tick(float DeltaTime)
 	{
 		UpdateCameraLocation();
 	}
+	
 }
 
 void AJ_Character::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -110,6 +113,29 @@ void AJ_Character::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	EIC->BindAction(InputActionsDataAsset->Traversal, ETriggerEvent::Triggered, this, &AJ_Character::OnTraversalAction);
 	EIC->BindAction(InputActionsDataAsset->Sprint, ETriggerEvent::Started, this, &AJ_Character::OnSprintActionStarted);
 	EIC->BindAction(InputActionsDataAsset->Sprint, ETriggerEvent::Completed, this, &AJ_Character::OnSprintActionEnded);
+}
+
+void AJ_Character::Falling()
+{
+	Super::Falling();
+
+	if (!AbilitySystemComponent) return;
+	
+	auto ContextHandle = AbilitySystemComponent->MakeEffectContext();
+	auto Spec = AbilitySystemComponent->MakeOutgoingSpec(InAirEffect, 1.f, ContextHandle);
+
+	InAirEffectHandle = AbilitySystemComponent->ApplyGameplayEffectSpecToSelf(
+		*Spec.Data.Get());
+}
+
+void AJ_Character::Landed(const FHitResult& Hit)
+{
+	Super::Landed(Hit);
+
+	if (!AbilitySystemComponent) return;
+	
+	AbilitySystemComponent->RemoveActiveGameplayEffect(InAirEffectHandle);
+	InAirEffectHandle.Invalidate();
 }
 
 void AJ_Character::AddDefaultMappingContext()

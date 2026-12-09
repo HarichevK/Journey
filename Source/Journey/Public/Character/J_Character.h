@@ -33,6 +33,9 @@ public:
 
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	
+	virtual void Falling() override;
+	virtual void Landed(const FHitResult& Hit) override;
+	
 public:
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override {return AbilitySystemComponent;};
 	
@@ -65,6 +68,13 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "AbilitySystem")
 	TArray<TSubclassOf<UGameplayEffect>> StartupEffects;
 	
+	UPROPERTY(EditDefaultsOnly, Category = "AbilitySystem")
+	TSubclassOf<UGameplayEffect> InAirEffect;
+	
+private:
+	
+	FActiveGameplayEffectHandle InAirEffectHandle;
+	
 	void GiveStartupAbilities();
 	
 	void ApplyStartupEffects();
@@ -72,7 +82,7 @@ protected:
 protected:
 	
 	UPROPERTY()
-	UJ_CharacterSet* AttributeSetBase;
+	UJ_CharacterSet* CharacterAttributeSet;
 	
 protected:
 	
